@@ -1,133 +1,248 @@
-# Vitalis ICU — AI-Powered Intelligent Patient Monitoring Platform
+# 🏥 Vitalis ICU – AI-Powered Intelligent Patient Monitoring Platform
 
-An enterprise-grade ICU monitoring platform: real-time telemetry for six beds, NEWS2 + SOFA
-risk scoring, a P1–P4 triage queue with clinician workflows, a scenario simulator, and an
-embedded AI Clinical Assistant grounded in the live unit snapshot.
+<p align="center">
+  <strong>An AI-powered intensive care monitoring platform designed to provide real-time patient monitoring, intelligent risk assessment, clinical decision support, and interactive healthcare analytics.</strong>
+</p>
 
-> ⚠️ Demo / educational software. Not a medical device. Do not use for clinical decisions.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-blue?logo=react" />
+  <img src="https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript" />
+  <img src="https://img.shields.io/badge/Vite-7.x-purple?logo=vite" />
+  <img src="https://img.shields.io/badge/TailwindCSS-4.x-38B2AC?logo=tailwindcss" />
+  <img src="https://img.shields.io/badge/Supabase-Database-3ECF8E?logo=supabase" />
+  <img src="https://img.shields.io/badge/OpenAI-AI-black?logo=openai" />
+</p>
 
 ---
 
-## 1. System architecture
+## 📌 Overview
 
-```mermaid
-flowchart LR
-  B[Browser<br/>React 19 + TanStack Router] -->|SSR + hydration| S[TanStack Start server<br/>Cloudflare Workers runtime]
-  B -->|1 Hz tick| SIM[Sensor Simulator<br/>seeded PRNG, in-memory store]
-  B -->|POST /api/chat<br/>SSE stream| API[Server route handler]
-  API --> AIG[Lovable AI Gateway<br/>Gemini / GPT models]
-  API --> DB[(Postgres — Lovable Cloud<br/>copilot_messages)]
-  S --> DB
-  subgraph Production
-    S
-    API
-    DB
-  end
+Vitalis ICU is a modern healthcare platform that simulates a real-world Intensive Care Unit (ICU) environment by combining real-time patient monitoring, AI-powered clinical assistance, and intelligent analytics.
+
+The application enables healthcare professionals to monitor multiple ICU patients simultaneously, identify high-risk cases, analyze vital signs, and receive AI-assisted clinical recommendations through an intuitive dashboard.
+
+This project demonstrates full-stack software engineering practices, scalable frontend architecture, modern UI development, and AI integration using industry-standard technologies.
+
+---
+
+# ✨ Features
+
+## 🏥 ICU Monitoring Dashboard
+
+* Real-time ICU patient monitoring
+* Multi-bed patient management
+* Live vital sign visualization
+* Dynamic patient status tracking
+* Critical event notifications
+
+---
+
+## 🤖 AI Clinical Assistant
+
+* AI-powered healthcare assistant
+* Intelligent patient analysis
+* Clinical recommendation generation
+* Interactive medical conversations
+* Context-aware patient summaries
+
+---
+
+## 📈 Patient Analytics
+
+* NEWS2 Early Warning Score
+* SOFA Score visualization
+* Patient severity classification
+* Risk trend analysis
+* Clinical insights dashboard
+
+---
+
+## 🚨 Alert Management
+
+* Real-time critical alerts
+* Priority-based notifications
+* Alert acknowledgement workflow
+* Risk monitoring
+
+---
+
+## 📊 Interactive Visualizations
+
+* Patient vital charts
+* Heart rate monitoring
+* Blood pressure trends
+* Oxygen saturation monitoring
+* Temperature tracking
+
+---
+
+## 🔐 Enterprise Features
+
+* Modular architecture
+* Scalable component design
+* API-driven architecture
+* Type-safe development
+* Responsive interface
+* Modern healthcare UI
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
+
+* React 19
+* TypeScript
+* Vite
+* TanStack Router
+* Tailwind CSS
+* Radix UI
+* Recharts
+
+## Backend
+
+* Node.js
+* TanStack Start
+* Server APIs
+* REST Architecture
+
+## Database
+
+* Supabase
+* PostgreSQL
+
+## Artificial Intelligence
+
+* OpenAI API
+* AI SDK
+* Streaming AI Responses
+
+---
+
+# 📂 Project Structure
+
+```text
+src/
+│
+├── components/
+│   ├── monitoring/
+│   ├── dashboard/
+│   ├── ui/
+│   └── charts/
+│
+├── routes/
+│
+├── lib/
+│
+├── hooks/
+│
+├── services/
+│
+├── styles/
+│
+└── utils/
 ```
 
-In the reference monorepo design this maps to: Browser → Next.js/TanStack web app →
-WebSocket gateway → Node API → Postgres. In this deployment the WebSocket gateway is
-replaced by a deterministic in-browser sensor simulator, and the Node API by TanStack
-server routes/functions.
+---
 
-## 2. Directory breakdown
+# 🚀 Getting Started
 
-| Path | Purpose |
-| --- | --- |
-| `src/routes/` | File-based routes. `index.tsx` (dashboard), `patients.$patientId.tsx` (bed detail), `docs.tsx` (in-app docs), `api/chat.ts` (streaming AI endpoint) |
-| `src/components/monitoring/` | Domain UI: `TopBar`, `PatientCard`, `Sparkline`, `RiskBadge`, `TriageQueue`, `AlertActionDialog`, `CommandPalette`, `SandboxPanel`, `CopilotDrawer`, `AuditTrail`, `StatCard`, `HowItWorks` |
-| `src/components/ai-elements/` | Chat primitives: conversation, message, prompt input, shimmer |
-| `src/components/ui/` | shadcn/ui design-system primitives |
-| `src/lib/monitoring.ts` | Domain core: types, seeded PRNG simulator, NEWS2, SOFA, risk engine, alert derivation, P1–P4 mapping |
-| `src/lib/monitoring-store.tsx` | React context: 1 Hz tick loop, alert dedupe, RBAC actions, audit log |
-| `src/lib/copilot.functions.ts` | Server functions to load/clear AI transcripts |
-| `src/lib/ai-gateway.server.ts` | AI Gateway provider config (server-only) |
-| `src/integrations/supabase/` | Generated DB/auth clients (do not edit by hand) |
-| `supabase/migrations/` | SQL migrations (`copilot_messages`, RLS + grants) |
-| `src/styles.css` | OKLCH design tokens, light/dark clinical palettes, telemetry channel colors |
+## Clone Repository
 
-Equivalent monorepo layout, if you split it out:
-
-```
-apps/web        → src/routes, src/components         (UI + SSR)
-apps/server     → src/routes/api, src/lib/*.server.ts (API, streaming, sockets)
-packages/ui     → src/components/ui                   (design system)
-packages/types  → src/lib/monitoring.ts types         (shared contracts)
-packages/database → supabase/migrations               (schema + client)
+```bash
+git clone https://github.com/suneelkumarprathipati/AI-Powered-Intelligent-Patient-Monitoring-Platform.git
 ```
 
-## 3. Local setup
+## Navigate into the project
 
-```sh
-git clone <repo-url>
-cd <repo>
-pnpm install          # or: npm install / bun install
-cp .env.example .env  # fill in the values below
-pnpm dev              # http://localhost:8080
+```bash
+cd AI-Powered-Intelligent-Patient-Monitoring-Platform
 ```
 
-Environment variables:
+## Install dependencies
 
-| Key | Used by | Notes |
-| --- | --- | --- |
-| `VITE_SUPABASE_URL` | browser | Database/API URL |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | browser | Publishable (safe) key |
-| `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` | server | Server-side reads |
-| `SUPABASE_SERVICE_ROLE_KEY` | server only | Writes to `copilot_messages`; never expose |
-| `LOVABLE_API_KEY` | server only | AI Gateway credential for `/api/chat` |
-
-Database migration (Docker/self-hosted Postgres path):
-
-```sh
-docker compose up -d db      # local Postgres on :5432
-pnpm db:migrate              # applies supabase/migrations/*.sql
-pnpm db:seed                 # optional demo rows
+```bash
+npm install
 ```
 
-On Lovable Cloud, migrations are applied automatically — no Docker needed.
+## Start development server
 
-## 4. Demo credentials matrix
+```bash
+npm run dev
+```
 
-The demo ships with a role switcher in the top bar (no password needed). For an
-authenticated deployment, seed these accounts:
+The application will be available at:
 
-| Role | Email | Password | Capabilities |
-| --- | --- | --- | --- |
-| Admin | `admin@vitalis.demo` | `Admin#2026` | Everything + tenant/user management, sandbox scenarios |
-| Physician | `physician@vitalis.demo` | `Physician#2026` | Acknowledge, assign, escalate, resolve alerts; AI assistant |
-| Nurse | `nurse@vitalis.demo` | `Nurse#2026` | Acknowledge & escalate alerts; AI assistant |
-| Viewer | `viewer@vitalis.demo` | `Viewer#2026` | Read-only dashboards and audit trail |
+```text
+http://localhost:8080
+```
 
-Rotate these before any non-demo deployment.
+---
 
-## 5. Feature reference
+# 📸 Application Modules
 
-**Sensor simulator** — `simulateVitals()` random-walks HR, SpO₂, systolic/diastolic BP,
-respiratory rate and temperature around per-patient baselines, scaled by an instability
-factor. A `mulberry32` seeded PRNG keeps SSR and hydration identical (zero layout shift).
-Ticks fire every 1000 ms.
+* ICU Dashboard
+* Patient Monitoring
+* Clinical AI Assistant
+* Alerts & Notifications
+* Patient Details
+* Analytics Dashboard
+* Risk Assessment
+* Clinical Insights
 
-**Scoring** — `news2Score()` implements the National Early Warning Score 2 bands per vital.
-`sofaScore()` gives a 0–12 proxy across respiratory, cardiovascular, and other organ systems.
-`riskAssessment()` blends NEWS2, trend slopes (falling SpO₂, rising HR, dropping BP) and age
-into a 0–100 deterioration index with human-readable contributing factors.
+---
 
-**Alerts & triage** — `deriveAlerts()` emits alerts on threshold breach; `priorityFor()` maps
-severity to P1 (Critical) … P4 (Informational). The store dedupes repeats, and every
-acknowledge / assign / escalate / resolve action appends to an immutable audit trail.
+# 💡 Key Highlights
 
-**AI Clinical Assistant** — `/api/chat` injects a live clinical snapshot (all beds, current
-vitals, scores, open alerts) into the system prompt, then streams Markdown back over SSE.
-Transcripts persist to `copilot_messages`, which is locked to `service_role` only.
+* Real-time healthcare dashboard
+* AI-assisted clinical workflow
+* Interactive analytics
+* Responsive user interface
+* Enterprise-grade architecture
+* Type-safe codebase
+* Modular component design
+* Modern frontend development
+* Healthcare-focused UI/UX
 
-## 6. Scripts
+---
 
-| Command | Description |
-| --- | --- |
-| `pnpm dev` | Dev server with HMR on :8080 |
-| `pnpm build` | Production build |
-| `pnpm preview` | Serve the production build locally |
-| `pnpm lint` | ESLint |
-| `pnpm typecheck` | TypeScript project check |
+# 🎯 Future Enhancements
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for production deployment, CI/CD, TLS and WebSocket configuration.
+* FHIR Integration
+* HL7 Support
+* Secure Authentication
+* Electronic Health Record Integration
+* Multi-Hospital Support
+* Predictive Analytics
+* Medical Device Integration
+* Voice-enabled Clinical Assistant
+* Mobile Application
+* Advanced Reporting
+
+---
+
+# 👨‍💻 Author
+
+**Suneel Kumar Prathipati**
+
+Graduate Student | Software Engineer | Full-Stack Developer | AI Enthusiast
+
+GitHub:
+https://github.com/suneelkumarprathipati
+
+LinkedIn:
+(Add your LinkedIn profile here)
+
+---
+
+# 📄 License
+
+This project is intended for educational, research, and portfolio purposes.
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving the repository a ⭐ on GitHub.
+
+
